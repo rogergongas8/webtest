@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Roger Gonzalbo — Data &amp; Automation</title>
+  <meta name="description" content="Roger Gonzalbo. Data & Automation engineer en Barcelona. Orquestación de workflows con Kestra y Python." />
+
+  <link rel="preconnect" href="https://api.fontshare.com" crossorigin />
+  <link href="https://api.fontshare.com/v2/css?f[]=clash-display@400,500,600,700&f[]=satoshi@400,500,700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- ====================== PRELOADER ====================== -->
+  <div id="preloader" aria-hidden="true">
+    <div class="preloader-inner">
+      <div class="preloader-name">RG<span>—</span>26</div>
+      <div class="preloader-count"><span id="preCount">0</span></div>
+      <div class="preloader-bar"><div class="preloader-bar-fill" id="preBar"></div></div>
+    </div>
+    <div class="preloader-curtain"></div>
+  </div>
+
+  <!-- ====================== NAV ====================== -->
+  <header id="nav" class="nav-hidden">
+    <a class="nav-logo" href="#top" aria-label="Inicio">
+      <span class="nav-logo-mark"></span>
+      Roger Gonzalbo
+    </a>
+    <nav class="nav-links" aria-label="Secciones">
+      <a href="#sobre-mi">Sobre mí</a>
+      <a href="#pipeline">Pipeline</a>
+      <a href="#proyectos">Proyectos</a>
+      <a href="#stack">Stack</a>
+    </nav>
+    <a class="nav-cta" href="#contacto">
+      Hablemos
+      <span class="nav-cta-dot"></span>
+    </a>
+  </header>
+
+  <div id="smooth-wrapper">
+    <div id="smooth-content">
+
+      <!-- ====================== HERO ====================== -->
+      <section id="top" class="hero">
+        <canvas id="heroCanvas" aria-hidden="true"></canvas>
+        <div class="hero-grain" aria-hidden="true"></div>
+
+        <div class="hero-meta hero-meta-tl mono">Barcelona, ES<br />41.3874° N, 2.1686° E</div>
+        <div class="hero-meta hero-meta-tr mono">Portfolio — 2026<br />Vol. 01</div>
+
+        <div class="hero-stage">
+          <p class="hero-eyebrow mono"><span class="hero-eyebrow-dot"></span> Disponible para nuevos retos</p>
+          <h1 class="hero-title" aria-label="Roger Gonzalbo">
+            <span class="hero-line" id="heroLine1">ROGER</span>
+            <span class="hero-line hero-line-outline" id="heroLine2">GONZALBO</span>
+          </h1>
+          <div class="hero-sub">
+            <p class="hero-role mono">[ <span id="scrambleRole">Data &amp; Automation</span> ]</p>
+            <p class="hero-desc">
+              Orquesto flujos de datos con <em>Kestra</em> y <em>Python</em>.
+              Construyo cosas que se mueven solas — pipelines, bots, mapas 3D y lo que haga falta.
+            </p>
+          </div>
+        </div>
+
+        <div class="hero-bottom">
+          <div class="hero-scroll mono">
+            <span>Scroll</span>
+            <span class="hero-scroll-line"></span>
+          </div>
+          <div class="hero-meta mono">Student · Learner · Builder</div>
+        </div>
+      </section>
+
+      <!-- ====================== TICKER ====================== -->
+      <div class="ticker" aria-hidden="true">
+        <div class="ticker-track" id="tickerTrack">
+          <!-- duplicated by JS -->
+          <span>Python</span><i></i><span>Kestra</span><i></i><span>Automatización</span><i></i>
+          <span>Java</span><i></i><span>C#</span><i></i><span>TypeScript</span><i></i>
+          <span>Data Pipelines</span><i></i><span>FastAPI</span><i></i><span>Barcelona</span><i></i>
+        </div>
+      </div>
+
+      <!-- ====================== SOBRE MÍ (cream, word-reveal) ====================== -->
+      <section id="sobre-mi" class="about">
+        <div class="about-head">
+          <span class="section-tag mono">01 — Sobre mí</span>
+          <span class="section-tag mono">( quién hay detrás )</span>
+        </div>
+        <div class="about-body-wrap">
+          <p class="about-text" id="aboutText">
+            Soy Roger, estudiante de desarrollo en Barcelona obsesionado con una idea: si algo se hace dos veces, se automatiza. Empecé tocando Java y C#, me enganché a Python, y hoy orquesto workflows de datos con Kestra. Aprendo construyendo — un mapa 3D de Barcelona con IA, visión por computador, APIs, simuladores. Lo que venga.
+          </p>
+          <div class="about-foot">
+            <div class="about-card">
+              <div class="about-card-inner">
+                <span class="mono about-card-label">// Filosofía</span>
+                <p>Aprender en público. Construir en serie. Si no existe la herramienta, la programo.</p>
+              </div>
+            </div>
+            <div class="about-stats" id="ghStats">
+              <div class="stat">
+                <span class="stat-num" data-count="25" id="statRepos">0</span>
+                <span class="stat-label mono">Repos públicos</span>
+              </div>
+              <div class="stat">
+                <span class="stat-num" data-count="9" id="statLangs">0</span>
+                <span class="stat-label mono">Lenguajes</span>
+              </div>
+              <div class="stat">
+                <span class="stat-num" data-count="365" id="statDays">0</span>
+                <span class="stat-label mono">Días construyendo</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ====================== PIPELINE (scroll-telling) ====================== -->
+      <section id="pipeline" class="pipeline">
+        <div class="pipeline-sticky">
+          <div class="pipeline-head">
+            <span class="section-tag mono">02 — Lo que hago</span>
+            <h2 class="pipeline-title">Un workflow,<br /><em>de punta a punta.</em></h2>
+          </div>
+
+          <div class="pipeline-stage">
+            <svg id="pipeSvg" viewBox="0 0 1200 420" fill="none" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+              <path id="pipePath" d="M 40 210 C 200 210 220 80 380 80 C 540 80 540 340 700 340 C 860 340 880 140 1020 140 C 1100 140 1130 210 1160 210" />
+              <g class="pipe-node" id="node1"><circle cx="40"  cy="210" r="9"/><circle class="pipe-pulse" cx="40"  cy="210" r="9"/></g>
+              <g class="pipe-node" id="node2"><circle cx="380" cy="80"  r="9"/><circle class="pipe-pulse" cx="380" cy="80"  r="9"/></g>
+              <g class="pipe-node" id="node3"><circle cx="700" cy="340" r="9"/><circle class="pipe-pulse" cx="700" cy="340" r="9"/></g>
+              <g class="pipe-node" id="node4"><circle cx="1020" cy="140" r="9"/><circle class="pipe-pulse" cx="1020" cy="140" r="9"/></g>
+            </svg>
+
+            <div class="pipe-label" id="label1" style="--x: 3%;  --y: 58%;">
+              <span class="mono pipe-label-num">/01</span>
+              <h3>Extract</h3>
+              <p>APIs, scraping, sensores, ficheros. Si tiene datos, los saco.</p>
+            </div>
+            <div class="pipe-label" id="label2" style="--x: 28%; --y: 2%;">
+              <span class="mono pipe-label-num">/02</span>
+              <h3>Transform</h3>
+              <p>Python + pandas. Limpio, cruzo y doy forma a los datos.</p>
+            </div>
+            <div class="pipe-label" id="label3" style="--x: 54%; --y: 64%;">
+              <span class="mono pipe-label-num">/03</span>
+              <h3>Orchestrate</h3>
+              <p>Kestra. Workflows declarativos, programados y monitorizados.</p>
+            </div>
+            <div class="pipe-label" id="label4" style="--x: 80%; --y: 12%;">
+              <span class="mono pipe-label-num">/04</span>
+              <h3>Deliver</h3>
+              <p>Dashboards, alertas, APIs. El dato llega donde tiene que llegar.</p>
+            </div>
+          </div>
+
+          <div class="pipeline-progress mono">
+            <span>RUN</span>
+            <span id="pipePct">0%</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ====================== PROYECTOS (horizontal) ====================== -->
+      <section id="proyectos" class="work">
+        <div class="work-sticky">
+          <div class="work-head">
+            <span class="section-tag mono">03 — Proyectos</span>
+            <span class="section-tag mono" id="workCounter">01 / 06</span>
+          </div>
+          <div class="work-track" id="workTrack">
+
+            <article class="project">
+              <div class="project-shell">
+                <div class="project-visual project-visual-map">
+                  <div class="pv-grid"></div>
+                  <div class="pv-blob"></div>
+                  <span class="pv-big mono">BCN</span>
+                </div>
+                <div class="project-info">
+                  <span class="mono project-num">01</span>
+                  <h3>BcnMap</h3>
+                  <p>Mapa 3D interactivo de Barcelona en tiempo real con chat IA integrado.</p>
+                  <div class="project-tags mono"><span>JavaScript</span><span>3D</span><span>IA</span><span>Real-time</span></div>
+                  <a class="project-link" href="https://github.com/rogergongas8/BcnMap" target="_blank" rel="noopener">
+                    Ver código <span class="project-link-icon"><svg viewBox="0 0 16 16" width="14" height="14"><path d="M4 12 12 4M5 4h7v7" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                  </a>
+                </div>
+              </div>
+            </article>
+
+            <article class="project">
+              <div class="project-shell">
+                <div class="project-visual project-visual-manga">
+                  <div class="pv-panels"><i></i><i></i><i></i><i></i></div>
+                  <span class="pv-big mono">読む</span>
+                </div>
+                <div class="project-info">
+                  <span class="mono project-num">02</span>
+                  <h3>MangaWeb</h3>
+                  <p>Plataforma de lectura de manga, desplegada en producción en Vercel.</p>
+                  <div class="project-tags mono"><span>TypeScript</span><span>Web</span><span>Vercel</span></div>
+                  <a class="project-link" href="https://letra-blanka.vercel.app" target="_blank" rel="noopener">
+                    Ver live <span class="project-link-icon"><svg viewBox="0 0 16 16" width="14" height="14"><path d="M4 12 12 4M5 4h7v7" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                  </a>
+                </div>
+              </div>
+            </article>
+
+            <article class="project">
+              <div class="project-shell">
+                <div class="project-visual project-visual-hand">
+                  <svg viewBox="0 0 200 200" class="pv-hand" aria-hidden="true">
+                    <g stroke="currentColor" stroke-width="1.5" fill="none">
+                      <path d="M60 160 L75 90 M75 90 L70 50 M75 90 L95 40 M75 90 L115 45 M75 90 L130 60 M75 90 L138 85"/>
+                      <circle cx="70" cy="50" r="5"/><circle cx="95" cy="40" r="5"/><circle cx="115" cy="45" r="5"/><circle cx="130" cy="60" r="5"/><circle cx="138" cy="85" r="5"/><circle cx="75" cy="90" r="6"/><circle cx="60" cy="160" r="6"/>
+                    </g>
+                  </svg>
+                  <span class="pv-big mono">CV</span>
+                </div>
+                <div class="project-info">
+                  <span class="mono project-num">03</span>
+                  <h3>HandTrack</h3>
+                  <p>Tracking de manos en tiempo real con visión por computador en Python.</p>
+                  <div class="project-tags mono"><span>Python</span><span>OpenCV</span><span>Computer Vision</span></div>
+                  <a class="project-link" href="https://github.com/rogergongas8/HandTrack" target="_blank" rel="noopener">
+                    Ver código <span class="project-link-icon"><svg viewBox="0 0 16 16" width="14" height="14"><path d="M4 12 12 4M5 4h7v7" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                  </a>
+                </div>
+              </div>
+            </article>
+
+            <article class="project">
+              <div class="project-shell">
+                <div class="project-visual project-visual-voice">
+                  <div class="pv-wave" id="pvWave"></div>
+                  <span class="pv-big mono">.wav</span>
+                </div>
+                <div class="project-info">
+                  <span class="mono project-num">04</span>
+                  <h3>VoiceAudit</h3>
+                  <p>Análisis y auditoría de audio y voz construido en Python.</p>
+                  <div class="project-tags mono"><span>Python</span><span>Audio</span><span>Análisis</span></div>
+                  <a class="project-link" href="https://github.com/rogergongas8/VoiceAudit" target="_blank" rel="noopener">
+                    Ver código <span class="project-link-icon"><svg viewBox="0 0 16 16" width="14" height="14"><path d="M4 12 12 4M5 4h7v7" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                  </a>
+                </div>
+              </div>
+            </article>
+
+            <article class="project">
+              <div class="project-shell">
+                <div class="project-visual project-visual-traffic">
+                  <div class="pv-lanes"><i></i><i></i><i></i></div>
+                  <span class="pv-big mono">SIM</span>
+                </div>
+                <div class="project-info">
+                  <span class="mono project-num">05</span>
+                  <h3>TrafficJamSim</h3>
+                  <p>Simulador de tráfico con concurrencia y threads en Java.</p>
+                  <div class="project-tags mono"><span>Java</span><span>Threads</span><span>Simulación</span></div>
+                  <a class="project-link" href="https://github.com/rogergongas8/TrafficJamSim" target="_blank" rel="noopener">
+                    Ver código <span class="project-link-icon"><svg viewBox="0 0 16 16" width="14" height="14"><path d="M4 12 12 4M5 4h7v7" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                  </a>
+                </div>
+              </div>
+            </article>
+
+            <article class="project project-last">
+              <div class="project-shell project-shell-cta">
+                <div class="project-info">
+                  <span class="mono project-num">+19</span>
+                  <h3>Y todo lo demás</h3>
+                  <p>Sockets, APIs con Flask y FastAPI, apps Flutter, juegos en Java… El resto vive en GitHub.</p>
+                  <a class="project-link" href="https://github.com/rogergongas8?tab=repositories" target="_blank" rel="noopener">
+                    github.com/rogergongas8 <span class="project-link-icon"><svg viewBox="0 0 16 16" width="14" height="14"><path d="M4 12 12 4M5 4h7v7" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                  </a>
+                </div>
+              </div>
+            </article>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- ====================== STACK (bento) ====================== -->
+      <section id="stack" class="stack">
+        <div class="stack-head">
+          <span class="section-tag mono">04 — Stack</span>
+          <h2 class="stack-title">Herramientas que<br /><em>hablan mi idioma.</em></h2>
+        </div>
+
+        <div class="bento">
+          <div class="bento-cell bento-main">
+            <div class="bento-inner">
+              <span class="mono bento-label">// Data &amp; Automation</span>
+              <div class="terminal mono" aria-hidden="true">
+                <div class="terminal-bar"><i></i><i></i><i></i><span>kestra — flow.yml</span></div>
+                <pre id="terminalCode"></pre>
+              </div>
+              <p class="bento-desc">Kestra · Python · pandas · ETL · scheduling</p>
+            </div>
+          </div>
+
+          <div class="bento-cell">
+            <div class="bento-inner">
+              <span class="mono bento-label">// Lenguajes</span>
+              <ul class="bento-list">
+                <li><span>Python</span><span class="bento-bar"><i style="--w:90%"></i></span></li>
+                <li><span>Java</span><span class="bento-bar"><i style="--w:80%"></i></span></li>
+                <li><span>C#</span><span class="bento-bar"><i style="--w:75%"></i></span></li>
+                <li><span>TypeScript</span><span class="bento-bar"><i style="--w:65%"></i></span></li>
+                <li><span>SQL</span><span class="bento-bar"><i style="--w:60%"></i></span></li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="bento-cell">
+            <div class="bento-inner">
+              <span class="mono bento-label">// Backend &amp; APIs</span>
+              <div class="bento-chips mono">
+                <span>FastAPI</span><span>Flask</span><span>REST</span><span>Sockets</span><span>MySQL</span><span>Firebase</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="bento-cell">
+            <div class="bento-inner">
+              <span class="mono bento-label">// También toco</span>
+              <div class="bento-chips mono">
+                <span>Flutter</span><span>OpenCV</span><span>Git</span><span>WinForms</span><span>Three.js</span><span>Vercel</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="bento-cell bento-wide">
+            <div class="bento-inner bento-now">
+              <span class="mono bento-label"><span class="live-dot"></span> Ahora mismo</span>
+              <p>Formándome en desarrollo multiplataforma en Barcelona mientras construyo pipelines con Kestra. Siguiente objetivo: <em>llevar la automatización a producción real.</em></p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ====================== CONTACTO ====================== -->
+      <section id="contacto" class="contact">
+        <canvas id="contactCanvas" aria-hidden="true"></canvas>
+        <div class="contact-inner">
+          <span class="section-tag mono">05 — Contacto</span>
+          <h2 class="contact-title">
+            <span class="contact-line">¿Construimos</span>
+            <span class="contact-line"><em>algo juntos?</em></span>
+          </h2>
+          <a class="contact-btn" href="mailto:roger.gonzalbo8@gmail.com" id="magneticBtn">
+            <span class="contact-btn-text">roger.gonzalbo8@gmail.com</span>
+            <span class="contact-btn-icon">
+              <svg viewBox="0 0 24 24" width="20" height="20"><path d="M5 19 19 5M8 5h11v11" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+          </a>
+          <div class="contact-links mono">
+            <a href="https://github.com/rogergongas8" target="_blank" rel="noopener">GitHub</a>
+            <span>/</span>
+            <a href="https://www.linkedin.com/in/rogergongas8/" target="_blank" rel="noopener">LinkedIn</a>
+          </div>
+        </div>
+        <footer class="footer mono">
+          <span>© 2026 Roger Gonzalbo</span>
+          <span id="localTime">BCN —:—</span>
+          <span>Hecho con GSAP y cero plantillas</span>
+        </footer>
+      </section>
+
+    </div>
+  </div>
+
+  <!-- GSAP 3.13+ (todos los plugins son gratuitos desde 3.13) -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollSmoother.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrambleTextPlugin.min.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
