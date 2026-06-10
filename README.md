@@ -1,39 +1,42 @@
-# Roger Gonzalbo — Portfolio 2026
+# Roger Gonzalbo — Coding with extra aesthetics ✳
 
-Portfolio personal de una sola página. Estética **"Data Editorial"**: negro OLED + crema editorial, acento esmeralda, tipografías Clash Display y Satoshi.
+Portfolio personal v2. React + Vite + Tailwind 4 + GSAP. Estética **"Extra Aesthetics"**: papel crema + tinta + verde oliva (la marca personal de mi LinkedIn), tipografía gigante Archivo + acentos en Instrument Serif itálica.
 
 ## Stack
 
-- HTML + CSS + JavaScript vanilla — sin build, sin dependencias npm.
-- [GSAP 3.13](https://gsap.com) por CDN: ScrollTrigger, ScrollSmoother, SplitText y ScrambleText (todos gratuitos desde la 3.13).
+- **React 19 + Vite** — componentes en `src/components/`
+- **Tailwind CSS 4** — tokens de diseño en `src/index.css` (`@theme`)
+- **GSAP 3.13 + @gsap/react** — ScrollTrigger, SplitText, ScrambleText
 
-## Animaciones
+## Secciones y animaciones
 
 | Sección | Efecto |
 |---|---|
-| Preloader | Contador 0–100 + cortina con `expo.inOut` |
-| Hero | SplitText por caracteres, scramble cíclico de roles, partículas en canvas |
-| Sobre mí | Revelado palabra a palabra con scrub + contadores con datos en vivo de la API de GitHub |
-| Pipeline | Scroll-telling pineado: SVG que se dibuja, nodos que se encienden, contador RUN % |
-| Proyectos | Scroll horizontal secuestrado con parallax interno y visuales generativos por proyecto |
-| Stack | Bento grid con terminal que tipea un flow de Kestra y barras animadas |
-| Contacto | Líneas con máscara, botón magnético (`gsap.quickTo`), hora de Barcelona en vivo |
+| Preloader | Contador + "extra aesthetics loading" + cortina oliva |
+| Hero | Motto gigante con SplitText por palabras, scramble del rol, asterisco que rota con el scroll |
+| Marquee | Cinta oliva inclinada con skills en loop infinito |
+| Sobre mí | Revelado palabra a palabra (scrub) + cards double-bezel |
+| Experiencia | Cards Quadis/Monlau que entran con rotación alternada |
+| Proyectos | Scroll horizontal pineado: BcnMap, Quadis Dream, MangaWeb, HandTrack |
+| Certificaciones | Lista editorial de las 6 certs de Anthropic con stagger |
+| Contacto | Líneas con máscara + botón magnético + footer con el motto |
 
-Respeta `prefers-reduced-motion` (todo el contenido visible sin animaciones).
+Respeta `prefers-reduced-motion`.
 
-## Desarrollo local
+## Desarrollo
 
 ```bash
-python3 -m http.server 4173
-# → http://localhost:4173
+npm install
+npm run dev      # → http://localhost:4173
+npm run build    # → dist/
 ```
 
 ## Deploy
 
-Es un sitio estático: arrastra la carpeta a [Vercel](https://vercel.com), Netlify o GitHub Pages y listo.
+`npm run build` y sube `dist/` a Vercel/Netlify (o conecta el repo y listo).
 
 ## Personalizar
 
-- **Textos y proyectos**: todo en `index.html` (descripciones de proyectos inferidas de los repos — edítalas a tu gusto).
-- **Colores**: variables CSS en la cabecera de `css/style.css` (`--accent`, `--bg`, `--cream`).
-- **Imágenes/vídeos reales**: cada `.project-visual` admite un `<img>` o `<video>` como reemplazo del visual generativo.
+- Contenido: cada sección es un componente en `src/components/`.
+- Colores y fuentes: `@theme` en `src/index.css`.
+- Los visuales de proyecto (`Projects.jsx → Visual`) admiten sustituirse por `<img>`/`<video>` reales.
